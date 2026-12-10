@@ -1,2 +1,12 @@
 .env
-myenv
+.env.*
+!.env.example
+
+venv/
+env/
+myenv/
+.venv/
+
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
