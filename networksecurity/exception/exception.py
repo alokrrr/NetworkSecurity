@@ -10,10 +10,14 @@ except ModuleNotFoundError:
 class NetworkSecurityException(Exception):
     def __init__(self,error_message,error_details:sys):
         self.error_message = error_message
-        _,_,exc_tb = error_details.exc_info()
-        
-        self.lineno=exc_tb.tb_lineno
-        self.file_name=exc_tb.tb_frame.f_code.co_filename 
+        exc_info = error_details.exc_info()
+        exc_tb = exc_info[2]
+        if exc_tb is not None:
+            self.lineno=exc_tb.tb_lineno
+            self.file_name=exc_tb.tb_frame.f_code.co_filename
+        else:
+            self.lineno=0
+            self.file_name="unknown"
     
     def __str__(self):
         return "Error occured in python script name [{0}] line number [{1}] error message [{2}]".format(
