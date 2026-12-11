@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d16">
+    <meta name="api-base-url" content="{{ api_base_url }}">
+    <title>CyberSentinel AI · Network Security</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/dashboard.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" aria-label="CyberSentinel AI home">
+          <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+          <span class="brand-copy"><strong>CyberSentinel</strong><small>AI SECURITY PLATFORM</small></span>
+        </a>
+        <div class="side-label">WORKSPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span>Dashboard</a>
+          <a class="nav-link" href="#analyzer"><span class="nav-icon">⌕</span>Threat detection</a>
+          <a class="nav-link" href="#traffic"><span class="nav-icon">⌁</span>Traffic analysis</a>
+          <a class="nav-link" href="#dataset"><span class="nav-icon">▤</span>Dataset explorer</a>
+          <a class="nav-link" href="#history"><span class="nav-icon">◷</span>Prediction history</a>
+          <a class="nav-link" href="#model"><span class="nav-icon">◈</span>About model</a>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="side-status">
+          <div class="status-orbit"><span></span></div>
+          <div><strong>AI engine</strong><small id="engine-status">Checking connection</small></div>
+          <span class="status-dot"></span>
+        </div>
+        <div class="sidebar-foot">NETWORK SECURITY · <span>LOCAL INSTANCE</span></div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu icon-button" id="menu-toggle" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb"><span>Workspace</span><i>/</i><strong>Security overview</strong></div>
+          <div class="top-actions">
+            <div class="connection-pill"><span class="status-dot"></span><span id="api-status">API CONNECTING</span></div>
+            <button class="icon-button help-button" id="help-button" aria-label="About this dashboard">?</button>
+            <div class="profile-chip"><span class="profile-avatar">CS</span><span class="profile-name">Analyst</span></div>
+          </div>
+        </header>
+
+        <div class="content">
+          <section class="hero-panel" id="overview">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span>INTELLIGENCE CONSOLE <span class="mono">/ 01</span></div>
+              <h1>Intelligent network<br><span>security monitoring</span></h1>
+              <p>AI-powered network traffic analysis and intelligent threat detection.</p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="#analyzer"><span class="button-glyph">⌕</span>Analyze network traffic <span class="button-arrow">↗</span></a>
+                <span class="hero-caption"><span class="live-pulse"></span> Prediction API connected · model runs on request</span>
+              </div>
+              <div class="hero-meta"><span>PHISHING WEBSITE CLASSIFICATION</span><span class="meta-separator"></span><span>30 INPUT FEATURES</span></div>
+            </div>
+            <div class="network-art" aria-hidden="true">
+              <div class="radar radar-one"></div><div class="radar radar-two"></div>
+              <svg viewBox="0 0 480 340" role="presentation">
+                <defs>
+                  <linearGradient id="lineGlow" x1="0" x2="1"><stop stop-color="#1ee7d6" stop-opacity=".05"/><stop offset=".55" stop-color="#45c9ff" stop-opacity=".75"/><stop offset="1" stop-color="#8f6cff" stop-opacity=".15"/></linearGradient>
+                  <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <g class="network-lines" stroke="url(#lineGlow)" stroke-width="1">
+                  <path d="M66 180 147 91 233 132 318 58 398 111"/><path d="M66 180 136 254 233 132 293 240 398 111"/>
+                  <path d="M147 91 181 34 318 58 352 199 398 111"/><path d="M136 254 225 307 293 240 352 199 398 281"/>
+                  <path d="M233 132 352 199 398 281 293 240 66 180"/>
+                </g>
+                <g class="network-nodes" filter="url(#glow)">
+                  <circle cx="66" cy="180" r="5"/><circle cx="147" cy="91" r="4"/><circle cx="233" cy="132" r="7"/>
+                  <circle cx="318" cy="58" r="4"/><circle cx="398" cy="111" r="5"/><circle cx="136" cy="254" r="4"/>
+                  <circle cx="293" cy="240" r="5"/><circle cx="352" cy="199" r="4"/><circle cx="398" cy="281" r="4"/>
+                  <circle cx="181" cy="34" r="3"/><circle cx="225" cy="307" r="3"/>
+                </g>
+                <circle class="core-ring" cx="233" cy="132" r="29"/><circle class="core" cx="233" cy="132" r="10"/>
+              </svg>
+              <div class="art-label label-top"><i></i> SENSOR MESH <b>ACTIVE</b></div>
+              <div class="art-label label-bottom"><span>CLASSIFIER</span><b>NETWORK TRAFFIC</b></div>
+              <div class="art-coordinate">LATENCY <span>—</span></div>
+            </div>
+            <div class="hero-index">CS<span> / </span>AI</div>
+          </section>
+
+          <section class="section-block" aria-labelledby="overview-heading">
+            <div class="section-heading">
+              <div><div class="eyebrow">LIVE OVERVIEW <span class="mono">/ 02</span></div><h2 id="overview-heading">Security at a glance</h2></div>
+              <div class="section-note"><span class="status-dot muted"></span> Metrics populate from analyzed data</div>
+            </div>
+            <div class="metrics-grid">
+              <article class="metric-card metric-cyan">
+                <div class="metric-head"><span class="metric-icon">▤</span><span class="metric-label">RECORDS ANALYZED</span><span class="metric-ornament">↗</span></div>
+                <div class="metric-value" id="metric-total">—</div><div class="metric-foot"><span id="metric-total-note">Upload data to begin</span></div>
+                <div class="metric-spark spark-cyan"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </article>
+              <article class="metric-card metric-green">
+                <div class="metric-head"><span class="metric-icon">✓</span><span class="metric-label">NORMAL TRAFFIC</span><span class="metric-ornament">⌁</span></div>
+                <div class="metric-value" id="metric-normal">—</div><div class="metric-foot"><span id="metric-normal-note">Awaiting labeled data</span></div>
+                <div class="metric-spark spark-green"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </article>
+              <article class="metric-card metric-red">
+                <div class="metric-head"><span class="metric-icon">!</span><span class="metric-label">MALICIOUS TRAFFIC</span><span class="metric-ornament">⌁</span></div>
+                <div class="metric-value" id="metric-threat">—</div><div class="metric-foot"><span id="metric-threat-note">Awaiting labeled data</span></div>
+                <div class="metric-spark spark-red"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </article>
+              <article class="metric-card metric-purple">
+                <div class="metric-head"><span class="metric-icon">◎</span><span class="metric-label">THREAT DETECTION RATE</span><span class="metric-ornament">◌</span></div>
+                <div class="metric-value" id="metric-rate">—</div><div class="metric-foot"><span id="metric-rate-note">Unavailable until labeled data</span></div>
+                <div class="metric-spark spark-purple"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </article>
+              <article class="metric-card metric-cyan">
+                <div class="metric-head"><span class="metric-icon">◈</span><span class="metric-label">MODEL STATUS</span><span class="metric-ornament">●</span></div>
+                <div class="metric-value model-status-value" id="metric-model">{{ "READY" if model_artifacts_ready else "UNAVAILABLE" }}</div>
+                <div class="metric-foot"><span id="metric-model-note">{{ "Model artifacts found; verified on prediction" if model_artifacts_ready else "Required model artifacts not found" }}</span></div>
+                <div class="metric-spark spark-cyan"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-block" id="traffic">
+            <div class="section-heading">
+              <div><div class="eyebrow">TRAFFIC INTELLIGENCE <span class="mono">/ 03</span></div><h2>Classification analytics</h2></div>
+              <span class="data-scope" id="analytics-scope">NO DATASET LOADED</span>
+            </div>
+            <div class="analytics-grid">
+              <article class="panel distribution-panel">
+                <div class="panel-top"><div><h3>Traffic classification</h3><p>Normal and malicious record split</p></div><span class="panel-kicker">DISTRIBUTION</span></div>
+                <div class="distribution-body">
+                  <div class="donut-wrap">
+                    <svg class="donut-chart" viewBox="0 0 180 180" role="img" aria-label="Classification distribution chart">
+                      <circle class="donut-track" cx="90" cy="90" r="68"></circle>
+                      <circle class="donut-normal" id="donut-normal" cx="90" cy="90" r="68"></circle>
+                      <circle class="donut-threat" id="donut-threat" cx="90" cy="90" r="68"></circle>
+                    </svg>
+                    <div class="donut-center"><strong id="donut-center-value">—</strong><small>RECORDS</small></div>
+                  </div>
+                  <div class="legend-list">
+                    <div class="legend-item"><span class="legend-dot safe"></span><span>Normal traffic</span><strong id="legend-normal">—</strong></div>
+                    <div class="legend-item"><span class="legend-dot threat"></span><span>Malicious traffic</span><strong id="legend-threat">—</strong></div>
+                    <div class="legend-divider"></div>
+                    <div class="legend-item legend-total"><span>Analyzed total</span><strong id="legend-total">—</strong></div>
+                    <p class="chart-footnote" id="chart-footnote">Upload a labeled dataset or run a prediction to see the distribution.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="panel trend-panel">
+                <div class="panel-top"><div><h3>Traffic analysis trends</h3><p>Time-based monitoring is not available</p></div><span class="unavailable-tag">NOT PROVIDED BY API</span></div>
+                <div class="empty-chart">
+                  <div class="empty-chart-grid"></div><div class="empty-chart-center"><span class="empty-chart-icon">⌁</span><strong>No timestamp data</strong><small>The model dataset has no time field.<br>Trend monitoring is not inferred.</small></div>
+                  <div class="chart-axis"><span>TIME SERIES UNAVAILABLE</span><span>—</span></div>
+                </div>
+              </article>
+              <article class="panel feature-chart-panel">
+                <div class="panel-top"><div><h3>Network feature distribution</h3><p>Value frequency from the current uploaded dataset</p></div><label class="chart-select-label" for="chart-feature">FEATURE</label></div>
+                <select id="chart-feature" class="chart-feature-select" aria-label="Select a feature to chart" disabled><option>Upload a dataset first</option></select>
+                <div id="feature-chart" class="feature-chart-empty">Feature distributions will appear here after a valid CSV is loaded.</div>
+              </article>
+            </div>
+          </section>
+
+          <section class="analyzer-section section-block" id="analyzer">
+            <div class="section-heading">
+              <div><div class="eyebrow">AI THREAT INTELLIGENCE <span class="mono">/ 04</span></div><h2>AI Threat Intelligence Analyzer</h2></div>
+              <div class="analyzer-status"><span class="status-dot"></span> CLASSIFIER {{ "READY" if model_artifacts_ready else "UNAVAILABLE" }}</div>
+            </div>
+            <div class="analyzer-grid">
+              <article class="panel upload-panel">
+                <div class="panel-top"><div><h3>Submit network records</h3><p>CSV input · phishing-detection feature schema</p></div><span class="step-number">01</span></div>
+                <label class="upload-zone" id="drop-zone" for="csv-file">
+                  <input id="csv-file" type="file" accept=".csv,text/csv">
+                  <span class="upload-icon"><span>⇧</span></span>
+                  <strong>Drop your CSV file here</strong>
+                  <span class="upload-hint">or <em>browse files</em> from your device</span>
+                  <span class="upload-format">CSV · 30 model features · Result column optional</span>
+                </label>
+                <div class="file-card hidden" id="file-card">
+                  <span class="file-type">CSV</span><div class="file-meta"><strong id="file-name">—</strong><small id="file-size">—</small></div>
+                  <span class="file-validity" id="file-validity">CHECKING</span><button class="remove-file" id="remove-file" aria-label="Remove file">×</button>
+                  <div class="progress-track"><span id="upload-progress"></span></div>
+                </div>
+                <div class="validation-message" id="validation-message" aria-live="polite">Expected: the 30 model features. An optional <code>Result</code> label is ignored for prediction.</div>
+                <div class="upload-actions">
+                  <button class="button button-primary analyze-button" id="analyze-button" disabled><span class="button-glyph">⌕</span>Analyze traffic <span class="button-arrow">↗</span></button>
+                  <span class="privacy-note">Processed by your connected model API</span>
+                </div>
+                <div class="processing-state hidden" id="processing-state"><span class="loader-ring"></span><div><strong>Analyzing traffic records</strong><small>Sending records to the model endpoint…</small></div></div>
+              </article>
+              <article class="panel result-panel" id="result-panel">
+                <div class="panel-top"><div><h3>Prediction results</h3><p>Model output only · no confidence score returned</p></div><span class="step-number">02</span></div>
+                <div class="result-empty" id="result-empty">
+                  <div class="result-visual"><span class="result-ring"></span><span class="result-cross">⌖</span></div>
+                  <strong>Awaiting traffic analysis</strong><small>Upload a valid CSV to receive real classifications from the backend model.</small>
+                  <div class="result-capabilities"><span>● CLASS LABEL</span><span>● RECORD COUNTS</span><span class="disabled-capability">○ CONFIDENCE NOT PROVIDED</span></div>
+                </div>
+                <div class="result-content hidden" id="result-content">
+                  <div class="result-summary"><div class="result-total"><strong id="result-total">0</strong><span>records classified</span></div><button class="button button-quiet" id="download-results" disabled>↓ Export CSV</button></div>
+                  <div class="result-class-list" id="result-class-list"></div>
+                  <div class="result-foot"><span class="result-check">✓</span><span>Classification returned by the connected model</span><span id="result-time">—</span></div>
+                </div>
+              </article>
+            </div>
+            <article class="panel preview-panel hidden" id="preview-panel">
+              <div class="panel-top"><div><h3>Dataset preview</h3><p id="preview-caption">Showing records from selected CSV</p></div><span class="preview-tag">LOCAL FILE PREVIEW</span></div>
+              <div class="table-wrap" id="preview-table"></div>
+            </article>
+          </section>
+
+          <section class="section-block" id="dataset">
+            <div class="section-heading">
+              <div><div class="eyebrow">FEATURE INTELLIGENCE <span class="mono">/ 05</span></div><h2>Network feature explorer</h2></div>
+              <div class="feature-count"><strong>30</strong> MODEL INPUTS</div>
+            </div>
+            <article class="panel feature-panel">
+              <div class="feature-toolbar"><div class="feature-intro"><h3>Phishing detection signals</h3><p>Feature names are taken from the model's training dataset.</p></div><label class="search-box"><span>⌕</span><input id="feature-search" type="search" placeholder="Search features…" aria-label="Search model features"></label></div>
+              <div class="feature-filter" role="group" aria-label="Filter features">
+                <button class="filter-chip active" data-filter="all">All features <span>30</span></button>
+                <button class="filter-chip" data-filter="url">URL &amp; domain</button>
+                <button class="filter-chip" data-filter="page">Page behavior</button>
+                <button class="filter-chip" data-filter="reputation">Reputation &amp; signals</button>
+              </div>
+              <div class="feature-grid" id="feature-grid"></div>
+              <div class="feature-empty hidden" id="feature-empty">No feature matches your search.</div>
+            </article>
+          </section>
+
+          <section class="section-block" id="history">
+            <div class="section-heading">
+              <div><div class="eyebrow">LOCAL ACTIVITY <span class="mono">/ 06</span></div><h2>Prediction history</h2></div>
+              <button class="button button-quiet" id="clear-history" disabled>Clear browser history</button>
+            </div>
+            <article class="panel history-panel">
+              <div class="history-notice"><span>ⓘ</span> This history is stored only in this browser. The backend does not provide persistent prediction history.</div>
+              <div class="table-wrap">
+                <table class="data-table"><thead><tr><th>TIME</th><th>DATASET</th><th>RECORDS</th><th>CLASS OUTPUTS</th><th>STATUS</th></tr></thead><tbody id="history-body"></tbody></table>
+                <div class="history-empty" id="history-empty"><span class="history-empty-icon">◷</span><strong>No predictions yet</strong><small>Completed analyses will appear here in this browser.</small></div>
+              </div>
+            </article>
+          </section>
+
+          <section class="section-block model-section" id="model">
+            <div class="section-heading">
+              <div><div class="eyebrow">MODEL PROFILE <span class="mono">/ 07</span></div><h2>About the detection model</h2></div>
+              <button class="button button-quiet" id="train-model">Run training pipeline</button>
+            </div>
+            <div class="model-grid">
+              <article class="panel model-card model-primary"><div class="model-emblem">◈</div><div class="eyebrow">CLASSIFICATION TASK</div><h3>Phishing website detection</h3><p>The model evaluates website and page signals to classify a record using the project's trained classifier.</p><div class="model-tags"><span>SCIKIT-LEARN PIPELINE</span><span>KNN IMPUTATION</span><span>30 FEATURES</span></div></article>
+              <article class="panel model-card"><div class="model-stat-label">ACTUAL API CONTRACT</div><div class="contract-row"><span>Prediction input</span><strong>CSV upload</strong></div><div class="contract-row"><span>Output</span><strong>Class label per row</strong></div><div class="contract-row"><span>Confidence / probability</span><strong class="not-returned">Not returned</strong></div><div class="contract-row"><span>Attack subcategories</span><strong class="not-returned">Not provided</strong></div><div class="contract-row"><span>Persistent history</span><strong class="not-returned">Not provided</strong></div></article>
+            </div>
+            <div class="class-meaning"><span class="class-meaning-icon">i</span><span>Training labels are mapped in preprocessing: <b>0</b> represents the original <b>−1</b> label and <b>1</b> remains <b>1</b>. Class names shown here follow the phishing dataset convention: 0 = phishing, 1 = legitimate. Raw class IDs are always retained in exports.</span></div>
+          </section>
+
+          <footer class="footer"><div class="footer-brand"><span class="brand-mark small"><span></span><span></span><span></span><span></span></span> CYBERSENTINEL AI</div><span>NETWORK SECURITY DETECTION SYSTEM</span><a href="{{ api_base_url }}/docs" target="_blank" rel="noreferrer">API documentation ↗</a></footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/static/dashboard.js"></script>
+  </body>
+</html>
